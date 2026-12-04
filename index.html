@@ -1023,12 +1023,34 @@
       background: radial-gradient(120% 120% at 80% 0%, rgba(255,255,255,0.1), rgba(255,255,255,0) 60%), var(--pack-snow, none),
         linear-gradient(160deg, #a6213b 0%, #7e162b 55%, #570d1c 100%);
     }
-    .ci-pack .ci-date { display: flex; align-items: center; gap: 7px; }
+    .ci-pack .ci-date { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 7px; }
     .ci-pack .ci-sub { color: rgba(255,240,220,0.72); }
     .ci-save { font-size: 11.5px; font-weight: 800; color: #6ef0a0; }
     .ci-pack .ci-price { text-align: right; line-height: 1.25; }
     .ci-pack .ci-price s { display: block; font-size: 11.5px; font-weight: 700; color: rgba(255,240,220,0.6); }
     .ci-pack .ci-x { background: rgba(0,0,0,0.22); color: rgba(255,255,255,0.85); }
+    /* My purchases: a pack bought, on its gift paper; a tap shows its lives under it */
+    .mine-pack { display: flex; flex-direction: column; gap: 8px; }
+    .ci.mine-pack-head { width: 100%; text-align: left; color: #fff; font: inherit; cursor: pointer; }
+    .mine-chev { width: 28px; height: 28px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%;
+      background: rgba(0,0,0,0.22); color: #f3dfbd; transition: transform 0.2s; }
+    .mine-chev svg { width: 16px; height: 16px; }
+    .mine-pack-head[aria-expanded="true"] .mine-chev { transform: rotate(180deg); }
+    .mine-pack-list { display: flex; flex-direction: column; gap: 8px; margin-left: 10px; padding-left: 10px; border-left: 2px solid rgba(230,195,143,0.4); }
+    .mine-pack-list[hidden] { display: none; }
+    .ci:not(.ci-pack) .mine-chev { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.75); }
+    /* A month of single purchases: its newest cover, as a small stack when there are several, and how many */
+    .mine-stack { position: relative; width: 42px; height: 56px; flex-shrink: 0; }
+    .mine-stack img { position: relative; z-index: 1; display: block; }
+    .mine-stack.many::before, .mine-stack.many::after {
+      content: ""; position: absolute; inset: 2px 0; border-radius: 9px; background: #2a2224; border: 1px solid rgba(255,255,255,0.1);
+    }
+    .mine-stack.many::before { transform: rotate(-8deg) translateX(-3px); }
+    .mine-stack.many::after { transform: rotate(7deg) translateX(3px); }
+    .mine-stack b {
+      position: absolute; z-index: 2; right: -7px; top: -7px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px;
+      background: #a3354a; color: #fff; font-size: 11px; font-weight: 800; line-height: 19px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
     .mini-box { width: 42px; height: 56px; flex-shrink: 0; }
     .mini-box svg { display: block; width: 100%; height: 100%; overflow: visible; }
     .pk-off {
@@ -2442,7 +2464,17 @@
     for (var i = 0; i < _shop.packs.months.length; i++) if (_shop.packs.months[i].month === k) return _shop.packs.months[i];
     return null;
   }
-  function packName(k) { return FULL_MONTHS[+k.slice(5, 7) - 1] + " Pack"; }
+  // « October 2026 Pack »: with its year, as the worker names it (next year October 2026 and October 2027 are both sold)
+  function packName(k) { return FULL_MONTHS[+k.slice(5, 7) - 1] + " " + k.slice(0, 4) + " Pack"; }
+
+  // What the cart holds, a holiday pack counting as one item (owner's choice, 04/12): « 1 pack », « 1 pack + 2 videos »,
+  // « 3 videos »; units: the number on the cart icon. e: estimate().
+  function cartWhat(e) {
+    var packs = e.stars.packs, p = packs.length;
+    if (!p) return { units: e.count, text: plural(e.count) };
+    var rest = e.count - packs.reduce(function (s, x) { return s + x.count; }, 0);
+    return { units: p + rest, text: p + (p > 1 ? " packs" : " pack") + (rest ? " + " + plural(rest) : "") };
+  }
   function packFull(m) { return m.names.every(function (n) { return inCart(n); }); }
   function cartPacks() { return packsLive() ? _shop.packs.months.filter(packFull) : []; }
   // « 11 h 41 min » for a pack's lives together
@@ -2828,8 +2860,8 @@
   }
 
   function clearCart() {
-    var n = _cart.names.length;
-    confirmThen(n > 1 ? "Remove the " + plural(n) + " from your cart?" : "Remove this video from your cart?", function () {
+    var n = _cart.names.length, w = cartWhat(estimate());
+    confirmThen(w.text.indexOf("pack") >= 0 ? "Empty your cart (" + w.text + ")?" : n > 1 ? "Remove the " + plural(n) + " from your cart?" : "Remove this video from your cart?", function () {
       _cart = { names: [], vip: false };
       saveCart();
       _shop.items.forEach(updateCard);
@@ -2869,17 +2901,17 @@
   }
 
   function updateCartUi() {
-    var e = estimate(), n = e.count;
+    var e = estimate(), n = e.count, w = cartWhat(e);
     var badge = document.getElementById("cartBadge");
     badge.hidden = !n;
-    badge.textContent = n;
-    document.getElementById("cartBtn").setAttribute("aria-label", "Cart, " + plural(n));
+    badge.textContent = w.units;
+    document.getElementById("cartBtn").setAttribute("aria-label", "Cart, " + w.text);
     document.getElementById("ctaShop").classList.toggle("off", !n || _tab !== "shop");
     // No bottom bar shown (shop tab, empty cart): no room kept for it.
     document.body.classList.toggle("no-cta", _tab === "shop" && !n);
     if (!n) return;
     var s = e.stars;
-    document.getElementById("cbTotal").innerHTML = starsTxt(s.total) + " <span>· " + plural(n) + (e.vip ? " + VIP" : "") + "</span>";
+    document.getElementById("cbTotal").innerHTML = starsTxt(s.total) + " <span>· " + w.text + (e.vip ? " + VIP" : "") + "</span>";
     var info = document.getElementById("cbInfo");
     info.classList.toggle("good", !!(s.rate || s.sale || s.packs.length));
     info.textContent = s.packs.length === 1 ? "🎁 " + packName(s.packs[0].month) + " −" + s.packs[0].off + "% included"
@@ -2984,7 +3016,7 @@
     var i = _shop.byName[n], foot = sheetFoot();
     if (!i || !_sheet || _sheet.name !== n) return;
     if (_shop.owned[n]) foot.innerHTML = '<button class="pay-btn ghost" onclick="openMine()">✓ You own this live · My purchases</button>';
-    else if (inCart(n)) foot.innerHTML = '<button class="pay-btn" onclick="openCart()">View cart (' + _cart.names.length + ')</button>' +
+    else if (inCart(n)) foot.innerHTML = '<button class="pay-btn" onclick="openCart()">View cart (' + cartWhat(estimate()).units + ')</button>' +
       '<button class="pay-link center" onclick="toggleCart(\'' + n + '\')">Remove from cart</button>';
     else foot.innerHTML = '<button class="pay-btn" onclick="toggleCart(\'' + n + '\')">Add to cart · ' + priceHtml(i, true) + '</button>';
   }
@@ -3018,7 +3050,7 @@
         (access ? "Extend your VIP access" : "Add VIP channel access") + '</span><span class="ci-sub">' +
         (access ? "1 more month, after your access ends on " + fmtDay(new Date(_shop.member.until).toISOString().slice(0, 10))
           : "1 month of the private channel, paid in the same go") + '</span></span><span class="ci-price">' + starsTxt(_shop.vipStars) + '</span></div>') +
-      '<div class="cart-head"><span>' + plural(e.count) + '</span><button class="cart-clear" onclick="clearCart()">🗑 Empty cart</button></div>' +
+      '<div class="cart-head"><span>' + cartWhat(e).text + '</span><button class="cart-clear" onclick="clearCart()">🗑 Empty cart</button></div>' +
       // a holiday pack on one line, its lives not listed one by one
       '<div class="cart-list">' + e.stars.packs.map(packLineHtml).join("") + e.items.filter(function (i) {
         return !e.stars.packs.some(function (p) { var m = packOf(p.month); return m && m.names.indexOf(i.name) >= 0; });
@@ -3352,7 +3384,9 @@
     saveCart();
     _shop.items.forEach(updateCard);
     updateCartUi();
-    if (!p.names.length) loadCatalog(true);   // resumed order: the worker knows what was bought
+    // resumed order: the worker knows what was bought; during the holiday packs, the buyer's packs are worked out again
+    // by the worker (the lives just bought leave them: fewer lives and a new price, or no pack under 5 lives left)
+    if (!p.names.length || packsLive()) loadCatalog(true);
   }
 
   function renderShopPay() {
@@ -3444,18 +3478,71 @@
       (d.items || []).forEach(function (i) { _shop.owned[i.name] = true; });
       _shop.items.forEach(updateCard);
       var waiting = (d.deliveries || []).filter(function (x) { return x.delivery_error === "blocked"; }).length;
+      // Folded by month (owner's choice, 04/12): the lives of a holiday pack under its gift box, the others under their
+      // month, newest first; a tap shows them. Alone in the list, a group is open at once.
+      var groups = [], packs = {}, months = {};
+      (d.items || []).forEach(function (i) {
+        if (i.pack) {
+          if (!packs[i.pack]) { packs[i.pack] = { pack: i.pack, items: [] }; groups.push(packs[i.pack]); }
+          packs[i.pack].items.push(i);
+          return;
+        }
+        var m = i.date.slice(0, 7);
+        if (!months[m]) { months[m] = { month: m, items: [] }; groups.push(months[m]); }
+        months[m].items.push(i);
+      });
+      var open = groups.length === 1;
       body.innerHTML = (waiting ? '<p class="note warn">Some videos are waiting for you: open <b>@AlahnalyVIP_bot</b> and tap Start.</p>' : "") +
-        (d.items && d.items.length ? d.items.map(function (i) {
-          return '<div class="ci"><img src="' + esc(i.cover) + '" alt="" loading="lazy" /><span class="ci-txt"><span class="ci-date">' + fmtDay(i.date) +
-            '</span><span class="ci-sub">' + i.minutes + ' min · ' + sizeOf(i.mb) + '</span></span>' +
-            (i.resent_at ? '<button class="ci-resend" disabled>Sent today</button>'   // once a day per video
-              : '<button class="ci-resend" onclick="resendLive(\'' + i.name + '\', this)">Resend to my chat</button>') + '</div>';
-        }).join("") : '<div class="empty">No purchase yet.</div>') +
+        (groups.length ? groups.map(function (g) { return g.pack ? minePackHtml(g, open) : mineMonthHtml(g, open); }).join("")
+          : '<div class="empty">No purchase yet.</div>') +
         '<p class="note">Your videos are in your chat with <b>@AlahnalyVIP_bot</b>. Save them to keep them for good. Resending is free, once a day per video.</p>';
       if (waiting) sheetFoot().innerHTML = '<button class="pay-btn" onclick="openLink(BOT_LINK)">Open @AlahnalyVIP_bot</button>';
     }).catch(function (e) {
       if (_sheet && _sheet.kind === "mine") body.innerHTML = errorHtml(e, "openMine()");
     });
+  }
+
+  // One live of My purchases: its cover, date, length, size, and its resend button (once a day per video).
+  function mineLine(i) {
+    return '<div class="ci"><img src="' + esc(i.cover) + '" alt="" loading="lazy" /><span class="ci-txt"><span class="ci-date">' + fmtDay(i.date) +
+      '</span><span class="ci-sub">' + i.minutes + ' min · ' + sizeOf(i.mb) + '</span></span>' +
+      (i.resent_at ? '<button class="ci-resend" disabled>Sent today</button>'
+        : '<button class="ci-resend" onclick="resendLive(\'' + i.name + '\', this)">Resend to my chat</button>') + '</div>';
+  }
+
+  var MINE_CHEV = '<span class="mine-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" ' +
+    'stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>';
+  function mineSeconds(items) { return items.reduce(function (s, i) { return s + (i.seconds != null ? i.seconds : i.minutes * 60); }, 0); }
+  function mineLives(n) { return n + " full live" + (n > 1 ? "s" : ""); }
+  function mineList(g, open) {
+    return '<div class="mine-pack-list"' + (open ? "" : " hidden") + ">" + g.items.map(mineLine).join("") + "</div></div>";
+  }
+
+  // A holiday pack bought: one line on its gift paper (how many lives, their time, the day it was bought); a tap shows
+  // its lives, each with its own resend button.
+  function minePackHtml(g, open) {
+    var day = g.items[0].bought ? new Date(g.items[0].bought).toISOString().slice(0, 10) : null;
+    return '<div class="mine-pack"><button class="ci ci-pack mine-pack-head" aria-expanded="' + !!open + '" onclick="toggleMinePack(this)">' +
+      '<span class="mini-box" aria-hidden="true">' + MINI_BOX + '</span><span class="ci-txt"><span class="ci-date">' + packName(g.pack) + '</span>' +
+      '<span class="ci-sub">' + mineLives(g.items.length) + " · " + hoursOf(mineSeconds(g.items)) + (day ? " · bought " + fmtDay(day) : "") + "</span></span>" +
+      MINE_CHEV + "</button>" + mineList(g, open);
+  }
+
+  // The lives of one month bought one by one: the month, with the cover of its newest live (a small stack when there
+  // are several), how many and their time; a tap shows them.
+  function mineMonthHtml(g, open) {
+    var n = g.items.length;
+    return '<div class="mine-pack"><button class="ci mine-pack-head" aria-expanded="' + !!open + '" onclick="toggleMinePack(this)">' +
+      '<span class="mine-stack' + (n > 1 ? " many" : "") + '"><img src="' + esc(g.items[0].cover) + '" alt="" loading="lazy" />' +
+      (n > 1 ? "<b>" + n + "</b>" : "") + '</span><span class="ci-txt"><span class="ci-date">' + FULL_MONTHS[+g.month.slice(5, 7) - 1] + " " +
+      g.month.slice(0, 4) + '</span><span class="ci-sub">' + mineLives(n) + " · " + hoursOf(mineSeconds(g.items)) + "</span></span>" +
+      MINE_CHEV + "</button>" + mineList(g, open);
+  }
+
+  function toggleMinePack(b) {
+    var open = b.getAttribute("aria-expanded") !== "true";
+    b.setAttribute("aria-expanded", String(open));
+    b.nextElementSibling.hidden = !open;
   }
 
   function resendLive(n, btn) {
