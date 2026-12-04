@@ -905,6 +905,142 @@
     .promo-seg small { display: block; font-size: 8.5px; letter-spacing: 0.5px; text-transform: uppercase; color: rgba(255,255,255,0.5); }
     .promo-seg i { font-style: normal; font-weight: 800; color: var(--promo-edge); }
     .promo-note { margin: 9px 0 0; font-size: 11px; font-style: italic; color: rgba(255,255,255,0.5); }
+    /* ─── Holiday packs (owner's design, validated 18/11): a banner with a fir branch, baubles, holly and mistletoe, and a
+       gift box on top of each closed month. Every price in Stars. Each movement stops if the device asks for less. ─── */
+    .pk-banner {
+      --promo: #e6c38f; --promo-edge: rgba(230,195,143,0.4);
+      position: relative; overflow: hidden; margin: 14px 16px 0; padding: 14px 14px 13px; border-radius: 16px;
+      background: radial-gradient(90% 85% at 100% 0%, rgba(34,110,70,0.32), rgba(34,110,70,0) 60%),
+        radial-gradient(120% 120% at 0% 100%, rgba(163,53,74,0.38), rgba(163,53,74,0) 62%),
+        linear-gradient(160deg, #2b0f17 0%, #1a090e 58%, #0e0507 100%);
+      border: 1px solid rgba(230,195,143,0.5); box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .pk-corner { position: absolute; top: 0; right: 0; width: 132px; height: 106px; pointer-events: none; overflow: visible; }
+    .pk-bauble { transform-box: view-box; animation: pkBauble 6s ease-in-out infinite; }
+    .pk-bauble.gold { transform-origin: 89px 25px; }
+    .pk-bauble.red { transform-origin: 96px 26px; animation-delay: -3s; }
+    @keyframes pkBauble { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(-5deg); } }
+    .pk-flake { position: absolute; top: -12px; width: 9px; height: 9px; pointer-events: none; color: #fff; opacity: 0; animation: pkFall 12s linear infinite; }
+    .pk-flake svg { display: block; width: 100%; height: 100%; }
+    @keyframes pkFall {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+      8% { opacity: 0.85; }
+      50% { transform: translate(-8px, 110px) rotate(120deg); }
+      90% { opacity: 0.6; }
+      100% { transform: translate(4px, 230px) rotate(240deg); opacity: 0; }
+    }
+    .pk-eyebrow { position: relative; display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--promo); }
+    .pk-eyebrow svg { width: 13px; height: 13px; flex-shrink: 0; }
+    .pk-limited {
+      position: relative; overflow: hidden; display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 9px; font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase;
+      color: #3b230f; background: linear-gradient(135deg, #f6e3b4, #d7ab5f); animation: pkGlow 3s ease-in-out infinite;
+    }
+    .pk-limited::after, .pk-off::after {
+      content: ""; position: absolute; top: -20%; bottom: -20%; left: -60%; width: 40%; transform: skewX(-20deg);
+      background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.75), rgba(255,255,255,0)); animation: pkShine 3s ease-in-out infinite;
+    }
+    @keyframes pkGlow { 0%, 100% { box-shadow: 0 0 3px rgba(230,195,143,0.35); } 50% { box-shadow: 0 0 10px rgba(240,205,140,0.85), 0 0 2px rgba(255,240,210,0.9); } }
+    @keyframes pkShine { 0%, 58% { left: -60%; } 84%, 100% { left: 130%; } }
+    .pk-big { position: relative; margin-top: 6px; font-size: 13px; font-weight: 800; color: var(--promo); line-height: 1; }
+    .pk-big b { font-size: 30px; letter-spacing: -0.5px; color: #f3dfbd; text-shadow: 0 2px 14px rgba(230,195,143,0.25); }
+    .pk-sub { position: relative; margin-top: 3px; font-size: 14px; font-weight: 800; color: #fff; }
+    .pk-line { position: relative; margin-top: 4px; font-size: 12.5px; color: rgba(255,255,255,0.68); }
+    .pk-banner .promo-seg { position: relative; }
+    .pk-go {
+      position: relative; display: block; width: 100%; margin-top: 12px; padding: 10px 0; border-radius: 12px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, #f5e2bb, #d9b373); color: #3b230f; font-size: 13.5px; font-weight: 800; box-shadow: 0 6px 18px rgba(217,179,115,0.25);
+      transition: transform 0.15s;
+    }
+    .pk-go:active { transform: scale(0.98); }
+    .month .gift { margin-right: 5px; font-size: 12px; }
+    /* The gift box: Christmas red paper, light snow, a satin ribbon across, the big bow on the crossing with fir sprigs,
+       the discount tag swinging on its string. Spans the two columns of the grid. */
+    .pack { position: relative; grid-column: 1 / -1; margin-top: 46px; border-radius: 18px; cursor: default; animation: fadeUp 0.35s ease both; }
+    .pack-paper {
+      position: absolute; inset: 0; overflow: hidden; border-radius: 18px; border: 1px solid rgba(230,195,143,0.55);
+      background: radial-gradient(110% 80% at 70% 0%, rgba(255,255,255,0.13), rgba(255,255,255,0) 60%),
+        radial-gradient(150% 120% at 50% 45%, rgba(0,0,0,0) 52%, rgba(20,0,4,0.42) 100%),
+        var(--pack-snow, none), linear-gradient(160deg, #a6213b 0%, #7e162b 55%, #570d1c 100%);
+      box-shadow: 0 14px 34px rgba(87,13,28,0.45), inset 0 1px 0 rgba(255,255,255,0.14);
+    }
+    .pack-paper::after {
+      content: ""; position: absolute; top: 0; bottom: 0; left: -50%; width: 38%; transform: skewX(-18deg);
+      background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,240,220,0.16), rgba(255,255,255,0)); animation: pkSweep 6s ease-in-out infinite;
+    }
+    @keyframes pkSweep { 0% { left: -50%; } 28%, 100% { left: 130%; } }
+    .rib { position: absolute; background-color: #d8b06a; }
+    .rib.v {
+      top: 0; bottom: 0; left: 96px; width: 22px;
+      background: linear-gradient(90deg, #8f6631 0%, #c99a52 14%, #ecd29a 34%, #fff1d1 50%, #ecd29a 66%, #c99a52 86%, #8f6631 100%);
+      box-shadow: 2px 0 6px rgba(40,0,8,0.35), -2px 0 6px rgba(40,0,8,0.35);
+    }
+    .rib.h {
+      left: 0; right: 0; top: 6.5px; height: 20px;
+      background: linear-gradient(180deg, #8f6631 0%, #c99a52 14%, #ecd29a 34%, #fff1d1 50%, #ecd29a 66%, #c99a52 86%, #8f6631 100%);
+      box-shadow: 0 2px 6px rgba(40,0,8,0.35);
+    }
+    .rib::after { content: ""; position: absolute; inset: 3px; border: 1px solid rgba(255,244,214,0.55); }
+    .rib.v::after { top: -2px; bottom: -2px; border-top: none; border-bottom: none; }
+    .rib.h::after { left: -2px; right: -2px; border-left: none; border-right: none; }
+    .pack-sprigs { position: absolute; left: 7px; top: -21px; width: 200px; height: 75px; z-index: 3; pointer-events: none; overflow: visible; }
+    .pack-bow { position: absolute; left: 32px; top: -26px; width: 150px; height: 90px; z-index: 5; pointer-events: none; overflow: visible;
+      transform-origin: 75px 42.5px; animation: pkBow 6s ease-in-out infinite; filter: drop-shadow(0 4px 5px rgba(40,0,8,0.45)); }
+    @keyframes pkBow {
+      0%, 78%, 100% { transform: rotate(0deg) scale(1); }
+      82% { transform: rotate(-4deg) scale(1.03); } 86% { transform: rotate(3deg) scale(1.02); }
+      90% { transform: rotate(-2deg) scale(1.01); } 94% { transform: rotate(1deg); }
+    }
+    .pack-hang { position: absolute; left: 107px; top: 28px; width: 1px; height: 1px; z-index: 6; pointer-events: none; overflow: visible; }
+    .pack-hang .swing { transform-origin: 0 0; animation: pkHang 3s ease-in-out infinite alternate; }
+    @keyframes pkHang { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+    .pack-hang text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 13.5px; font-weight: 900; }
+    .pack-twinkle { position: absolute; width: 10px; height: 10px; z-index: 7; pointer-events: none; color: #fff; animation: pkTwinkle 2.4s ease-in-out infinite; }
+    .pack-twinkle svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 0 3px rgba(255,255,255,0.9)); }
+    .pack-twinkle.t1 { left: 22px; top: -18px; }
+    .pack-twinkle.t2 { left: 190px; top: -10px; width: 8px; height: 8px; animation-delay: -0.8s; }
+    .pack-twinkle.t3 { left: 176px; top: 44px; width: 7px; height: 7px; animation-delay: -1.6s; }
+    @keyframes pkTwinkle { 0%, 100% { opacity: 0.25; transform: scale(0.7) rotate(0deg); } 50% { opacity: 1; transform: scale(1.1) rotate(30deg); } }
+    .pack-txt { position: relative; z-index: 4; display: flex; flex-direction: column; margin-left: 132px; padding: 66px 14px 14px 0; color: #fff; }
+    .pack-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pack-eyebrow { font-size: 9.5px; font-weight: 900; letter-spacing: 1.3px; color: #f3dfbd; text-transform: uppercase; }
+    .pack-title { margin-top: 6px; font-size: 21px; font-weight: 900; letter-spacing: -0.2px; line-height: 1.1; text-shadow: 0 2px 10px rgba(40,0,8,0.5); }
+    .pack-hook { margin-top: 3px; font-size: 12.5px; font-style: italic; color: rgba(255,240,220,0.85); }
+    .pack-meta { margin-top: 7px; font-size: 12px; font-weight: 700; color: rgba(255,240,220,0.78); }
+    .pack-price { margin-top: 7px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .pack-price s { font-size: 13px; font-weight: 700; color: rgba(255,240,220,0.6); text-decoration-thickness: 1.5px; }
+    .pack-price b { font-size: 21px; font-weight: 900; color: #fff6e3; }
+    .pack-add {
+      margin-top: 10px; padding: 11px 0; border-radius: 12px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, #f7e6c2, #d9b373); color: #3b230f; font-size: 13.5px; font-weight: 900;
+      box-shadow: 0 6px 18px rgba(40,0,8,0.35), inset 0 1px 0 rgba(255,255,255,0.6); transition: transform 0.15s, background 0.2s;
+    }
+    .pack-add:active { transform: scale(0.97); }
+    .pack-add.in { background: rgba(34,197,94,0.95); color: #fff; box-shadow: 0 6px 18px rgba(34,197,94,0.3); }
+    .pack-note { margin-top: 7px; font-size: 10.5px; font-style: italic; color: rgba(255,240,220,0.62); }
+    /* A pack in the cart: one line, on its gift paper */
+    .ci.ci-pack {
+      position: relative; overflow: hidden; border-color: rgba(230,195,143,0.55);
+      background: radial-gradient(120% 120% at 80% 0%, rgba(255,255,255,0.1), rgba(255,255,255,0) 60%), var(--pack-snow, none),
+        linear-gradient(160deg, #a6213b 0%, #7e162b 55%, #570d1c 100%);
+    }
+    .ci-pack .ci-date { display: flex; align-items: center; gap: 7px; }
+    .ci-pack .ci-sub { color: rgba(255,240,220,0.72); }
+    .ci-save { font-size: 11.5px; font-weight: 800; color: #6ef0a0; }
+    .ci-pack .ci-price { text-align: right; line-height: 1.25; }
+    .ci-pack .ci-price s { display: block; font-size: 11.5px; font-weight: 700; color: rgba(255,240,220,0.6); }
+    .ci-pack .ci-x { background: rgba(0,0,0,0.22); color: rgba(255,255,255,0.85); }
+    .mini-box { width: 42px; height: 56px; flex-shrink: 0; }
+    .mini-box svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .pk-off {
+      position: relative; overflow: hidden; display: inline-block; padding: 1px 6px; border-radius: 6px; font-size: 11px; font-weight: 900;
+      color: #3b230f; background: linear-gradient(135deg, #f6e3b4, #d7ab5f); animation: pkGlow 3s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pk-bauble, .pk-flake, .pk-limited, .pk-limited::after, .pk-off, .pk-off::after, .pack, .pack-paper::after, .pack-bow,
+      .pack-hang .swing, .pack-twinkle { animation: none; }
+      .pk-flake { display: none; }
+      .pack-twinkle { opacity: 0.8; }
+    }
     .shop-state { margin: 18px 16px 0; font-size: 13px; color: rgba(255,255,255,0.6); text-align: center; line-height: 1.5; }
     .shop-state:empty { display: none; }
     .grid { margin: 12px 16px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -1304,6 +1440,18 @@
       <button class="mine-btn" id="adminBtn" onclick="openAdmin()" hidden>⚙️ Admin</button>
     </div>
     <div class="promo-card" id="promoCard" hidden></div>
+    <div class="pk-banner" id="packPromo" hidden></div>
+    <!-- The gold and the reds of the holiday packs (banner, gift box, cart line), drawn once -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+      <linearGradient id="pkGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeac2"/><stop offset="0.45" stop-color="#e3bd76"/><stop offset="1" stop-color="#a8793a"/></linearGradient>
+      <linearGradient id="pkGoldIn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a5320"/><stop offset="1" stop-color="#b48745"/></linearGradient>
+      <linearGradient id="pkGoldTail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c6f35"/><stop offset="0.5" stop-color="#f0d49c"/><stop offset="1" stop-color="#a87a3c"/></linearGradient>
+      <radialGradient id="pkKnot" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#fff2d0"/><stop offset="0.5" stop-color="#e2ba72"/><stop offset="1" stop-color="#94672e"/></radialGradient>
+      <linearGradient id="pkTag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8e8"/><stop offset="1" stop-color="#f0dcb4"/></linearGradient>
+      <radialGradient id="pkBallGold" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff6d8"/><stop offset="0.35" stop-color="#f0c766"/><stop offset="1" stop-color="#8c5f1c"/></radialGradient>
+      <radialGradient id="pkBallRed" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ffb3bd"/><stop offset="0.35" stop-color="#d9243f"/><stop offset="1" stop-color="#5e0a17"/></radialGradient>
+      <linearGradient id="pkPaper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b02741"/><stop offset="1" stop-color="#5a0e1e"/></linearGradient>
+    </defs></svg>
     <div class="months" id="months" role="tablist" aria-label="Months"></div>
     <p class="tiers" id="tiersNote">Bundle: <b>−10%</b> on the whole cart from 5 videos</p>
     <p class="shop-state" id="shopState"></p>
@@ -2037,6 +2185,7 @@
   var _cartSeen = false;   // and so is the cart's Checkout button
   var _addSeen = false, _cartOpenSeen = false;   // the first video added and the cart opened, once per visit too
   var _monthSeen = false;       // and the month button under the list
+  var _packSeen = false, _packsSeen = false;   // a holiday pack added, « See the packs » tapped: once per visit
   var _sheet = null;            // { kind, back }
   var _code = null;             // promo code applied at checkout: { code, pct, until }
   var _promoOpen = false;
@@ -2133,6 +2282,8 @@
       if (vipTaken() && _cart.vip) { _cart.vip = false; saveCart(); }
       _shop.promo = d.promo || null;
       renderPromo();
+      _shop.packs = d.packs || null;
+      renderPacks();
       // The worker says when the prices change next (an automatic sale starting or ending): the catalogue is read again
       // at that second, timed on the worker's clock (now), not the phone's, and what is open on screen follows
       clearTimeout(_shop.changeTimer);
@@ -2279,6 +2430,251 @@
     haptic("light");
   }
 
+  // ─── Holiday packs (worker's catalogue, packs; owner's design validated 18/11) ───
+  // Every live of a closed month the buyer doesn't own yet (5 at least), for one price, during the offer. A pack applies
+  // by itself once all its lives are in the cart, as the worker prices it (quote). Prices in Stars only.
+  var _packTimer = null;
+  var FULL_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+  function packsLive() { var p = _shop.packs; return !!(p && p.until > Date.now() && p.months && p.months.length); }
+  function packOf(k) {
+    if (!packsLive()) return null;
+    for (var i = 0; i < _shop.packs.months.length; i++) if (_shop.packs.months[i].month === k) return _shop.packs.months[i];
+    return null;
+  }
+  function packName(k) { return FULL_MONTHS[+k.slice(5, 7) - 1] + " Pack"; }
+  function packFull(m) { return m.names.every(function (n) { return inCart(n); }); }
+  function cartPacks() { return packsLive() ? _shop.packs.months.filter(packFull) : []; }
+  // « 11 h 41 min » for a pack's lives together
+  function hoursOf(s) {
+    var h = Math.floor(s / 3600), m = Math.round(s % 3600 / 60);
+    if (m === 60) { h++; m = 0; }
+    return h ? h + " h " + (m < 10 ? "0" : "") + m + " min" : m + " min";
+  }
+
+  // The drawings: a snowflake, the fir sprigs and the bow of the gift box, the tag on its string, the banner's corner
+  // (fir branch with a little snow, holly and mistletoe, two baubles), the small box of the cart's line.
+  function flakeSvg() {
+    var g = "";
+    for (var a = 0; a < 360; a += 60) g += '<g transform="rotate(' + a + ')"><path d="M0 0V-9M-2.4-6.4L0-4.2L2.4-6.4"/></g>';
+    return '<svg viewBox="-10 -10 20 20" aria-hidden="true"><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">' + g + "</g></svg>";
+  }
+  var GREENS = ["#1d5a37", "#2b7a4b", "#3f9b62"];
+  // needles along a stem (x from 0 to len), shorter toward the tip, pointing forward
+  function needles(len, base) {
+    var s = "";
+    for (var x = 4, k = 0; x < len; x += 3.2, k++) {
+      var l = base - (base - 4) * x / len;
+      s += '<path d="M' + x.toFixed(1) + " 0l" + (l * 0.55).toFixed(1) + " " + (-l * 0.83).toFixed(1) + "M" + x.toFixed(1) + " 0l" + (l * 0.55).toFixed(1) + " " +
+        (l * 0.83).toFixed(1) + '" stroke="' + GREENS[k % 3] + '" stroke-width="1.5" stroke-linecap="round"/>';
+    }
+    return s;
+  }
+  function sprig(angle, len) {
+    return '<g transform="translate(100 37.5) rotate(' + angle + ')"><path d="M0 0L' + len + ' 0" stroke="#5a3a1c" stroke-width="1.6" stroke-linecap="round"/>' +
+      needles(len, 9) + "</g>";
+  }
+  var SPRIGS = '<svg class="pack-sprigs" viewBox="0 0 200 75" aria-hidden="true">' + sprig(196, 92) + sprig(158, 78) + sprig(-16, 92) + sprig(22, 78) + "</svg>";
+  var BOW_LOOP = '<path d="M75 41C63 22 41 7 23 11C8 14 5 32 17 41C29 50 55 49 75 45Z" fill="url(#pkGold)" stroke="#8f6631" stroke-width="0.8"/>' +
+    '<path d="M70 41.5C59 31 41 22 29 24.5C21 26 20 34.5 28 38.5C38 43.5 56 43.5 70 43Z" fill="url(#pkGoldIn)" opacity="0.9"/>' +
+    '<path d="M27 15.5C42 12 58 21 69 34" fill="none" stroke="#fff6dc" stroke-opacity="0.75" stroke-width="2.2" stroke-linecap="round"/>' +
+    '<path d="M14 36C20 44 40 47 60 46" fill="none" stroke="#6e4a1c" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round"/>';
+  var BOW_TAIL = '<path d="M71 47C66 58 58 71 47 85L55 80.5L59.5 89C67 75 73 62 78 50Z" fill="url(#pkGoldTail)" stroke="#8f6631" stroke-width="0.8"/>' +
+    '<path d="M72 52C68 62 62 72 55 81" fill="none" stroke="#fff6dc" stroke-opacity="0.5" stroke-width="1.2" stroke-linecap="round"/>';
+  var MIRROR = '<g transform="matrix(-1 0 0 1 150 0)">';
+  var BOW = '<svg class="pack-bow" viewBox="0 0 150 90" aria-hidden="true">' +
+    "<g>" + BOW_TAIL + "</g>" + MIRROR + BOW_TAIL + "</g><g>" + BOW_LOOP + "</g>" + MIRROR + BOW_LOOP + "</g>" +
+    '<rect x="64.5" y="31.5" width="21" height="23" rx="6.5" fill="url(#pkKnot)" stroke="#8f6631" stroke-width="0.8"/>' +
+    '<path d="M70.5 34C69.5 41 69.5 46 70.5 52.5M79.5 34C80.5 41 80.5 46 79.5 52.5" fill="none" stroke="#7a5320" stroke-opacity="0.45" stroke-width="1.1"/>' +
+    '<path d="M68 35.5C72 33.5 78 33.5 82 35.5" fill="none" stroke="#fff6dc" stroke-opacity="0.8" stroke-width="1.4" stroke-linecap="round"/></svg>';
+  // The tag hangs from under the knot by a string, 54 px at 30° to the left; string and tag swing together.
+  function hangHtml(off) {
+    return '<svg class="pack-hang" aria-hidden="true"><g class="swing"><path d="M0 0L-27 46.8" stroke="#f3dfbd" stroke-width="1.3" stroke-linecap="round"/>' +
+      '<g transform="translate(-27 46.8) rotate(-10) translate(8 0)">' +
+      '<path d="M0 0L-9-12L-56-12Q-60-12-60-8L-60 8Q-60 12-56 12L-9 12Z" fill="url(#pkTag)" stroke="#c9a15e" stroke-width="1.2" stroke-linejoin="round"/>' +
+      '<circle cx="-8" cy="0" r="2.6" fill="#7e162b" stroke="#d6ad62" stroke-width="1.6"/>' +
+      '<text x="-35" y="5" text-anchor="middle" fill="#8f1d33">−' + off + "%</text></g></g></svg>";
+  }
+  function hollyLeaf(angle) {
+    return '<g transform="translate(92 22) rotate(' + angle + ')"><path d="M0 0Q3-4 5-3.5Q6-6.5 9-4.2Q11-7 13.5-4Q16-5.5 18 0Q16 5.5 13.5 4Q11 7 9 4.2Q6 6.5 5 3.5Q3 4 0 0Z" ' +
+      'fill="#1b5e36" stroke="#0f3d22" stroke-width="0.6"/><path d="M1.5 0L16.5 0" stroke="#0f3d22" stroke-width="0.7"/></g>';
+  }
+  function mistleLeaf(angle) {
+    return '<g transform="translate(92 22) rotate(' + angle + ')"><path d="M0 0C4-4 12-4.5 16 0C12 3.8 4 3.6 0 0Z" fill="#a9cf8f" stroke="#6f9a5a" stroke-width="0.5"/>' +
+      '<path d="M1.5 0L14 0" stroke="#7fa96a" stroke-width="0.6"/></g>';
+  }
+  function berry(x, y, r, fill, shine) {
+    return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + fill + '" stroke="rgba(0,0,0,0.25)" stroke-width="0.4"/>' +
+      '<circle cx="' + (x - r * 0.35) + '" cy="' + (y - r * 0.35) + '" r="' + (r * 0.32) + '" fill="' + shine + '"/>';
+  }
+  function cornerSvg() {
+    var s = '<svg class="pk-corner" viewBox="0 0 120 96" aria-hidden="true">';
+    // the branch: from out of the top right corner to its tip on the left; needles all along, toward the tip
+    var P = [[128, 9], [100, 16], [70, 20], [30, 23]];
+    s += '<path d="M128 9C100 16 70 20 30 23" stroke="#5a3a1c" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+    for (var t = 0.02, k = 0; t < 0.99; t += 0.022, k++) {
+      var u = 1 - t, x = u * u * u * P[0][0] + 3 * u * u * t * P[1][0] + 3 * u * t * t * P[2][0] + t * t * t * P[3][0],
+        y = u * u * u * P[0][1] + 3 * u * u * t * P[1][1] + 3 * u * t * t * P[2][1] + t * t * t * P[3][1];
+      var dx = 3 * u * u * (P[1][0] - P[0][0]) + 6 * u * t * (P[2][0] - P[1][0]) + 3 * t * t * (P[3][0] - P[2][0]),
+        dy = 3 * u * u * (P[1][1] - P[0][1]) + 6 * u * t * (P[2][1] - P[1][1]) + 3 * t * t * (P[3][1] - P[2][1]);
+      var a = Math.atan2(dy, dx) * 180 / Math.PI, l = 14 - 7 * t, w = k % 2 ? 0.75 : 0.55;   // two angles in turn: a fuller branch
+      s += '<g transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + a.toFixed(1) + ')"><path d="M0 0l' + (l * w).toFixed(1) + " " + (-l * (1.15 - w)).toFixed(1) +
+        "M0 0l" + (l * w).toFixed(1) + " " + (l * (1.15 - w)).toFixed(1) + '" stroke="' + GREENS[k % 3] + '" stroke-width="1.7" stroke-linecap="round"/></g>';
+    }
+    // a little snow resting on the needles near the tip, a few grains around
+    s += '<path d="M40 20.5C41.5 17.5 44 16.6 46.5 17C48 15 51 14.6 53 15.8C55 14.2 58.5 14.4 60 16.2C62.5 15.8 65 17 66 19C66.6 20.4 65.4 21.4 63.5 21.2C62 22.4 59.6 21.6 58.2 22.4C56.4 23.4 54 22.4 52.4 23.2C50.4 24 48.4 22.8 46.6 23.4C44.4 24 41.6 23 40 20.5Z" fill="#f7f4ee"/>' +
+      '<path d="M44.5 18.2C47 17 50 16.6 52.6 17.2C55 16 58.4 16.2 60.8 17.6" stroke="#fff" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.95"/>' +
+      '<path d="M42 22.2C46 23.4 52 23.2 58 22.4C61 22 63.5 21.6 65 20.6" stroke="#b9c8d8" stroke-width="0.9" fill="none" opacity="0.75"/>' +
+      '<g fill="#f7f4ee"><circle cx="37.5" cy="26" r="0.7"/><circle cx="47" cy="28.5" r="0.6"/><circle cx="58" cy="27.5" r="0.75"/><circle cx="68" cy="24.5" r="0.6"/></g>';
+    // the two baubles, hanging from the bouquet, each swinging on its string
+    s += '<g class="pk-bauble gold"><path d="M89 25L85 57" stroke="#e6c38f" stroke-width="0.9"/><rect x="82" y="55.5" width="6" height="4" rx="1" fill="#8c6a33"/>' +
+      '<circle cx="85" cy="67" r="8.5" fill="url(#pkBallGold)"/><ellipse cx="82" cy="63.5" rx="2.6" ry="1.6" fill="#fff" opacity="0.65" transform="rotate(-30 82 63.5)"/></g>' +
+      '<g class="pk-bauble red"><path d="M96 26L101.5 69" stroke="#e6c38f" stroke-width="0.9"/><rect x="98.8" y="67.5" width="5.5" height="3.8" rx="1" fill="#8c6a33"/>' +
+      '<circle cx="101.5" cy="78" r="7.5" fill="url(#pkBallRed)"/><ellipse cx="99" cy="75" rx="2.2" ry="1.4" fill="#fff" opacity="0.6" transform="rotate(-30 99 75)"/></g>';
+    // the bouquet where the strings hang: holly (spiky leaves, red berries) and mistletoe (soft leaves, white berries)
+    s += mistleLeaf(-70) + mistleLeaf(25) + mistleLeaf(75) + hollyLeaf(200) + hollyLeaf(145) + hollyLeaf(-25) +
+      berry(96.5, 24.5, 1.9, "#f4f1e6", "#fff") + berry(99, 20.8, 1.7, "#f4f1e6", "#fff") + berry(95, 27.8, 1.6, "#eeeadc", "#fff") +
+      berry(89.5, 20.5, 2.5, "#d3203a", "#ffd1d8") + berry(93.5, 19, 2.3, "#c81b34", "#ffd1d8") + berry(91.5, 24.2, 2.4, "#b7172e", "#ffd1d8");
+    return s + "</svg>";
+  }
+  var PK_CORNER = null;   // drawn once, when the banner first shows
+  var MINI_BOX = '<svg viewBox="0 0 42 56">' +
+    '<rect x="1" y="6" width="40" height="49" rx="7" fill="url(#pkPaper)" stroke="#d6ad62" stroke-opacity="0.75"/>' +
+    '<rect x="17.5" y="6" width="7" height="49" fill="url(#pkGoldTail)"/><rect x="1" y="14.5" width="40" height="6" fill="url(#pkGold)"/>' +
+    '<path d="M20 19L13 28L15.5 26.5L16.5 29L22 20ZM22 19L29 28L26.5 26.5L25.5 29L20 20Z" fill="url(#pkGoldTail)" stroke="#8f6631" stroke-width="0.4"/>' +
+    '<path d="M21 17C16 9 7 5 4.5 9.5C2.5 13.5 9 17.5 21 18.5ZM21 17C26 9 35 5 37.5 9.5C39.5 13.5 33 17.5 21 18.5Z" fill="url(#pkGold)" stroke="#8f6631" stroke-width="0.6"/>' +
+    '<rect x="18" y="14" width="6" height="7" rx="2" fill="url(#pkKnot)" stroke="#8f6631" stroke-width="0.4"/></svg>';
+
+  // The light snow of the gift paper: a tile drawn here, used by the box and the cart's line (--pack-snow)
+  (function () {
+    function f(x, y, r, o) {
+      var a = (r * 0.87).toFixed(2), b = (r / 2).toFixed(2);
+      return '<path transform="translate(' + x + " " + y + ')" stroke="white" stroke-opacity="' + o + '" stroke-width="1" stroke-linecap="round" fill="none" d="M0 -' + r +
+        "V" + r + "M-" + a + " -" + b + "L" + a + " " + b + "M-" + a + " " + b + "L" + a + " -" + b + '"/>';
+    }
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64">' + f(12, 14, 3.2, 0.12) + f(44, 30, 2.4, 0.1) + f(24, 50, 2, 0.08) +
+      '<circle cx="54" cy="8" r="0.9" fill="white" fill-opacity="0.14"/><circle cx="6" cy="36" r="0.8" fill="white" fill-opacity="0.12"/><circle cx="50" cy="56" r="0.7" fill="white" fill-opacity="0.1"/></svg>';
+    document.documentElement.style.setProperty("--pack-snow", 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
+  })();
+
+  // The banner above the months: the best discount among this buyer's packs, the time left, a way to them.
+  function renderPacks() {
+    var el = document.getElementById("packPromo");
+    if (!packsLive()) {
+      el.hidden = true;
+      clearInterval(_packTimer);
+      _packTimer = null;
+      // The offer just ended with the shop open: the boxes go, the cart is priced as usual, a checkout on screen too
+      if (_shop.packs && _shop.packs.until <= Date.now()) {
+        _shop.packs = null;
+        if (_shop.items.length) renderShop();
+        updateCartUi();
+        renderCart();
+        if (_sheet && _sheet.kind === "checkout") refreshQuote(null);
+      }
+      return;
+    }
+    if (!PK_CORNER) PK_CORNER = cornerSvg();
+    var flakes = [[12, 8, 0], [36, 7, -2.4], [60, 10, -4.8], [84, 8, -7.2], [108, 7, -9.6]].map(function (f) {
+      return '<span class="pk-flake" style="right:' + f[0] + "px;width:" + f[1] + "px;height:" + f[1] + "px;animation-delay:" + f[2] + 's">' + flakeSvg() + "</span>";
+    }).join("");
+    el.hidden = false;
+    el.innerHTML = PK_CORNER + flakes +
+      '<div class="pk-eyebrow">' + flakeSvg() + '<span>Holiday Packs</span><span class="pk-limited">Limited</span></div>' +
+      '<div class="pk-big">Up to <b>−' + _shop.packs.best + "%</b></div>" +
+      '<div class="pk-sub">on whole months</div>' +
+      '<div class="pk-line">Every live of a month, in one pack</div>' +
+      '<div class="promo-seg" id="packClock"></div>' +
+      '<button class="pk-go" onclick="goPacks()">🎁 See the packs</button>';
+    packTick();
+    if (!_packTimer) _packTimer = setInterval(packTick, 1000);
+  }
+
+  function packTick() {
+    var left = _shop.packs ? _shop.packs.until - Date.now() : 0, el = document.getElementById("packClock");
+    if (left <= 0) { renderPacks(); return; }
+    if (el) el.innerHTML = countdown(left);
+  }
+
+  // « See the packs »: the most recent closed month, its gift box in view.
+  function goPacks() {
+    if (!packsLive()) return;
+    if (!_packsSeen) { _packsSeen = true; track("packs"); }
+    _shop.month = _shop.packs.months[0].month;
+    renderShop();
+    var box = document.querySelector("#grid .pack"), bar = document.querySelector(".topbar");
+    if (box) glideTo(box.getBoundingClientRect().top + window.pageYOffset - (bar ? bar.offsetHeight : 0) - 60);
+  }
+
+  // The gift box on top of a closed month: its lives the buyer doesn't own, their time, the price before and now.
+  function packCardHtml(m) {
+    var flake = flakeSvg();
+    return '<div class="pack" data-m="' + m.month + '"><div class="pack-paper"><span class="rib v"></span><span class="rib h"></span></div>' +
+      SPRIGS + BOW + hangHtml(m.off) +
+      '<span class="pack-twinkle t1">' + flake + '</span><span class="pack-twinkle t2">' + flake + '</span><span class="pack-twinkle t3">' + flake + "</span>" +
+      '<div class="pack-txt"><div class="pack-top"><span class="pk-limited">Limited</span><span class="pack-eyebrow">Holiday offer</span></div>' +
+      '<div class="pack-title">' + packName(m.month) + "</div>" +
+      '<div class="pack-hook">Binge the whole month</div>' +
+      '<div class="pack-meta">' + m.names.length + " full lives* · " + hoursOf(m.seconds) + "</div>" +
+      '<div class="pack-price"><s>' + starsTxt(m.full_stars) + "</s><b>" + starsTxt(m.stars) + "</b></div>" +
+      '<button class="pack-add" onclick="packTap(\'' + m.month + '\')"></button>' +
+      '<div class="pack-note">*Lives you already own are deducted.</div></div></div>';
+  }
+
+  function updatePackCard() {
+    var box = document.querySelector("#grid .pack");
+    if (!box) return;
+    var m = packOf(box.dataset.m), b = box.querySelector(".pack-add");
+    if (!m || !b) return;
+    var full = packFull(m);
+    b.className = "pack-add" + (full ? " in" : "");
+    b.textContent = full ? "✓ Pack in your cart" : "+ Add the pack";
+  }
+
+  // The box's button: the month's missing lives go in the cart (the pack's price comes with the last one); once all
+  // are in, it opens the cart, where the pack is taken out in one go.
+  function packTap(k) {
+    var m = packOf(k);
+    if (!m) return;
+    if (packFull(m)) { openCart(); return; }
+    var add = m.names.filter(function (n) { return !inCart(n) && !_shop.owned[n]; });
+    if (_cart.names.length + add.length > 60) { toast("Your cart is full"); return; }
+    _cart.names = _cart.names.concat(add);
+    if (!_packSeen) { _packSeen = true; track("pack"); }
+    haptic("light");
+    toast("🎁 " + packName(k) + " added");
+    var btn = document.getElementById("cartBtn");
+    btn.classList.remove("bump");
+    void btn.offsetWidth;
+    btn.classList.add("bump");
+    saveCart();
+    _shop.items.forEach(updateCard);
+    updatePackCard();
+    updateCartUi();
+  }
+
+  function removePack(k) {
+    var m = packOf(k);
+    if (!m) return;
+    _cart.names = _cart.names.filter(function (n) { return m.names.indexOf(n) < 0; });
+    if (!_cart.names.length) _cart.vip = false;
+    saveCart();
+    _shop.items.forEach(updateCard);
+    updatePackCard();
+    updateCartUi();
+    renderCart();
+    toast(packName(k) + " removed from your cart");
+  }
+
+  // A pack in the cart: one line on its gift paper (the small box, its % glowing, what is saved).
+  function packLineHtml(p) {
+    var m = packOf(p.month);
+    return '<div class="ci ci-pack"><span class="mini-box" aria-hidden="true">' + MINI_BOX + '</span><span class="ci-txt"><span class="ci-date">' + packName(p.month) +
+      ' <span class="pk-off">−' + p.off + '%</span></span><span class="ci-sub">' + p.count + " full lives" + (m ? " · " + hoursOf(m.seconds) : "") +
+      '</span><span class="ci-save">You save ' + starsTxt(p.full - p.price) + '</span></span><span class="ci-price"><s>' + starsTxt(p.full) + "</s>" + starsTxt(p.price) +
+      '</span><button class="ci-x" aria-label="Remove the ' + packName(p.month) + '" onclick="removePack(\'' + p.month + '\')">✕</button></div>';
+  }
+
   // One tag at most on a live: « New » for its first week, then the neon « Popular » if buyers took it at least 5 times.
   var FLAME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>';
@@ -2294,11 +2690,12 @@
     var row = document.getElementById("months");
     row.innerHTML = keys.map(function (k) {
       var on = k === _shop.month;
+      // 🎁: a closed month with a holiday pack for this buyer
       return '<button class="month' + (on ? " on" : "") + '" role="tab" aria-selected="' + on + '" onclick="pickMonth(\'' + k + '\')">' +
-        MONTHS[+k.slice(5, 7) - 1] + " " + k.slice(0, 4) + "<small>" + groups[k].length + "</small></button>";
+        (packOf(k) ? '<span class="gift" aria-hidden="true">🎁</span>' : "") + MONTHS[+k.slice(5, 7) - 1] + " " + k.slice(0, 4) + "<small>" + groups[k].length + "</small></button>";
     }).join("");
-    var list = groups[_shop.month] || [];
-    document.getElementById("grid").innerHTML = list.map(function (i, k) {
+    var list = groups[_shop.month] || [], pack = packOf(_shop.month);
+    document.getElementById("grid").innerHTML = (pack ? packCardHtml(pack) : "") + list.map(function (i, k) {
       return '<div class="card" data-n="' + i.name + '" style="animation-delay:' + Math.min(k, 8) * 30 + 'ms" onclick="openLive(\'' + i.name + '\')">' +
         '<img src="' + esc(i.cover) + '" alt="Live of ' + fmtDay(i.date) + '" loading="lazy" decoding="async" />' +
         '<div class="card-fade"></div><span class="card-dur">▶ ' + i.minutes + ' min</span>' + liveTag(i) +
@@ -2306,6 +2703,7 @@
         '<button class="card-add" onclick="event.stopPropagation(); toggleCart(\'' + i.name + '\')"></button></div></div>';
     }).join("");
     list.forEach(updateCard);
+    updatePackCard();
     var at = keys.indexOf(_shop.month), nav = document.getElementById("monthNav");
     nav.innerHTML = monthLink(keys[at - 1], groups, false) + monthLink(keys[at + 1], groups, true);
     nav.hidden = !nav.innerHTML;
@@ -2360,41 +2758,54 @@
   function vipTaken() { return !!(_shop.member && _shop.member.kind === "telegram"); }
 
   // The cart as the worker prices it (without a typed code), in $ and in Stars (stars: what the shop shows): the
-  // bundle discount or the automatic sale, the cheaper, never both; the VIP month never discounted.
+  // bundle discount or the automatic sale, the cheaper, never both; the VIP month never discounted. The holiday packs
+  // complete in the cart: each at its price, the other videos with the bundle discount (counted on the whole cart).
   function estimate() {
     var items = _cart.names.map(function (n) { return _shop.byName[n]; }).filter(Boolean)
       .sort(function (a, b) { return b.date < a.date ? -1 : b.date > a.date ? 1 : 0; });
     var tier = _shop.tiers.find(function (t) { return items.length >= t[0]; });
     var rate = tier ? tier[1] : 0, vipOn = !!(_cart.vip && items.length && !vipTaken()), sale = saleOn() ? _shop.promo : null;
-    function priced(key, saleKey, vip) {
+    var packs = cartPacks(), inPack = {};
+    packs.forEach(function (m) { m.names.forEach(function (n) { inPack[n] = true; }); });
+    function priced(key, saleKey, vip, pk) {
       var subtotal = items.reduce(function (s, i) { return s + (i[key] || 0); }, 0);
       var volume = Math.round(subtotal * (100 - rate) / 100) + vip;
       var onSale = sale && items.every(function (i) { return i[saleKey] != null; })
         ? items.reduce(function (s, i) { return s + i[saleKey]; }, 0) + vip : null;
-      var useSale = onSale != null && onSale < volume, total = useSale ? onSale : volume;
-      return { subtotal: subtotal, vip: vip, rate: useSale ? 0 : rate, code: null, sale: useSale ? sale.code : null,
-        off: useSale && subtotal ? Math.floor((subtotal + vip - onSale) * 100 / subtotal) : 0, total: total };
+      var useSale = onSale != null && onSale < volume, total = useSale ? onSale : volume, restSub = 0, packed = null;
+      if (packs.length) {
+        restSub = items.reduce(function (s, i) { return s + (inPack[i.name] ? 0 : i[key] || 0); }, 0);
+        packed = packs.reduce(function (s, m) { return s + m[pk.price]; }, 0) + Math.round(restSub * (100 - rate) / 100) + vip;
+      }
+      var usePack = packed != null && packed < total;
+      if (usePack) { total = packed; useSale = false; }
+      return { subtotal: subtotal, vip: vip, rate: usePack ? (restSub ? rate : 0) : useSale ? 0 : rate, code: null, sale: useSale ? sale.code : null,
+        off: useSale && subtotal ? Math.floor((subtotal + vip - onSale) * 100 / subtotal) : 0, total: total,
+        packs: usePack ? packs.map(function (m) { return { month: m.month, count: m.names.length, full: m[pk.full], price: m[pk.price], off: m[pk.off] }; }) : [] };
     }
-    var usd = priced("price", "sale", vipOn ? _shop.vip : 0), st = priced("stars", "sale_stars", vipOn ? _shop.vipStars : 0);
+    var usd = priced("price", "sale", vipOn ? _shop.vip : 0, { price: "usd", full: "full_usd", off: "off_usd" });
+    var st = priced("stars", "sale_stars", vipOn ? _shop.vipStars : 0, { price: "stars", full: "full_stars", off: "off" });
     // « N more for −10% »: only while the bundle would be this cart's discount (not under the sale)
     var next = st.sale ? null : _shop.tiers.slice().reverse().find(function (t) { return items.length < t[0]; });
     return { items: items, count: items.length, subtotal: usd.subtotal, rate: usd.rate, vip: usd.vip, sale: usd.sale, off: usd.off,
-      code: null, total: usd.total, stars: st, next: next ? { more: next[0] - items.length, pct: next[1] } : null };
+      code: null, total: usd.total, packs: usd.packs, stars: st, next: next ? { more: next[0] - items.length, pct: next[1] } : null };
   }
 
   function toggleCart(n) {
     var i = _shop.byName[n];
     if (!i) return;
     if (_shop.owned[n]) { openMine(); return; }
+    var pack = packOf(i.date.slice(0, 7)), wasFull = !!(pack && packFull(pack));
     if (inCart(n)) {
       _cart.names = _cart.names.filter(function (x) { return x !== n; });
-      toast("Removed from your cart");
+      toast(wasFull ? "Removed · the " + packName(pack.month) + " price no longer applies" : "Removed from your cart");
     } else {
       if (_cart.names.length >= 60) { toast("Your cart is full"); return; }
       _cart.names.push(n);
       if (!_addSeen) { _addSeen = true; track("add"); }
       haptic("light");
-      toast("Added · " + fmtDay(i.date));
+      // the last live of a month's pack added one by one: the pack's price applies
+      toast(pack && packFull(pack) ? "🎁 Whole month in your cart · " + packName(pack.month) + " price" : "Added · " + fmtDay(i.date));
       var btn = document.getElementById("cartBtn");
       btn.classList.remove("bump");
       void btn.offsetWidth;
@@ -2403,6 +2814,7 @@
     if (!_cart.names.length) _cart.vip = false;
     saveCart();
     updateCard(i);
+    updatePackCard();
     updateCartUi();
     if (_sheet && _sheet.kind === "live") renderLiveActions(n);
     if (_sheet && _sheet.kind === "cart") renderCart();
@@ -2421,6 +2833,7 @@
       _cart = { names: [], vip: false };
       saveCart();
       _shop.items.forEach(updateCard);
+      updatePackCard();
       updateCartUi();
       renderCart();
     }, n > 1 ? "Empty cart" : "Remove", n > 1 ? "Keep them" : "Keep it");
@@ -2451,6 +2864,7 @@
     if (!_cart.names.length) _cart.vip = false;
     saveCart();
     _shop.items.forEach(updateCard);
+    updatePackCard();
     updateCartUi();
   }
 
@@ -2467,8 +2881,10 @@
     var s = e.stars;
     document.getElementById("cbTotal").innerHTML = starsTxt(s.total) + " <span>· " + plural(n) + (e.vip ? " + VIP" : "") + "</span>";
     var info = document.getElementById("cbInfo");
-    info.classList.toggle("good", !!(s.rate || s.sale));
-    info.textContent = s.sale ? promoTheme(s.sale).sale + " −" + s.off + "% included" : s.rate ? "Bundle −" + s.rate + "% included"
+    info.classList.toggle("good", !!(s.rate || s.sale || s.packs.length));
+    info.textContent = s.packs.length === 1 ? "🎁 " + packName(s.packs[0].month) + " −" + s.packs[0].off + "% included"
+      : s.packs.length ? "🎁 " + s.packs.length + " packs · −" + starsTxt(s.subtotal + s.vip - s.total) + " included"
+      : s.sale ? promoTheme(s.sale).sale + " −" + s.off + "% included" : s.rate ? "Bundle −" + s.rate + "% included"
       : e.next ? e.next.more + " more for −" + e.next.pct + "% on everything" : "";
   }
 
@@ -2481,9 +2897,18 @@
     // an older worker.
     var label = s.code ? "Code " + esc(s.code) + " −" + (s.off != null ? s.off : s.pct) + "%" + (s.code_limit && q.count > s.code_limit ? " (on " + s.code_limit + " videos)"
       : s.vip ? " on videos" : "") : s.sale ? esc(promoTheme(s.sale).sale) + " −" + s.off + "%" + (s.vip ? " on videos" : "") : "Bundle −" + s.rate + "%";
+    // The holiday packs: a line each, then the bundle on the cart's other videos if any
+    var packs = s.packs || [], lines = "";
+    if (packs.length) {
+      var packOff = 0;
+      packs.forEach(function (p) {
+        packOff += p.full - p.price;
+        lines += '<div class="sum-row disc"><span>🎁 ' + packName(p.month) + " −" + p.off + '%</span><span>−' + fmt(p.full - p.price) + "</span></div>";
+      });
+      if (off - packOff > 0) lines += '<div class="sum-row disc"><span>Bundle −' + s.rate + "% on the other videos</span><span>−" + fmt(off - packOff) + "</span></div>";
+    } else if (off > 0) lines = '<div class="sum-row disc"><span>' + label + '</span><span>−' + fmt(off) + "</span></div>";
     return '<div class="sum"><div class="sum-row"><span>' + plural(q.count) + '</span><span>' + fmt(s.subtotal) + '</span></div>' +
-      (s.vip ? '<div class="sum-row"><span>VIP channel · 1 month</span><span>' + fmt(s.vip) + '</span></div>' : "") +
-      (off > 0 ? '<div class="sum-row disc"><span>' + label + '</span><span>−' + fmt(off) + '</span></div>' : "") +
+      (s.vip ? '<div class="sum-row"><span>VIP channel · 1 month</span><span>' + fmt(s.vip) + '</span></div>' : "") + lines +
       '<div class="sum-row total"><span>Total</span><span>' + fmt(s.total) + '</span></div></div>';
   }
 
@@ -2594,7 +3019,10 @@
         (access ? "1 more month, after your access ends on " + fmtDay(new Date(_shop.member.until).toISOString().slice(0, 10))
           : "1 month of the private channel, paid in the same go") + '</span></span><span class="ci-price">' + starsTxt(_shop.vipStars) + '</span></div>') +
       '<div class="cart-head"><span>' + plural(e.count) + '</span><button class="cart-clear" onclick="clearCart()">🗑 Empty cart</button></div>' +
-      '<div class="cart-list">' + e.items.map(function (i) {
+      // a holiday pack on one line, its lives not listed one by one
+      '<div class="cart-list">' + e.stars.packs.map(packLineHtml).join("") + e.items.filter(function (i) {
+        return !e.stars.packs.some(function (p) { var m = packOf(p.month); return m && m.names.indexOf(i.name) >= 0; });
+      }).map(function (i) {
         return '<div class="ci"><img src="' + esc(i.cover) + '" alt="" loading="lazy" /><span class="ci-txt"><span class="ci-date">' + fmtDay(i.date) +
           '</span><span class="ci-sub">' + i.minutes + ' min · ' + sizeOf(i.mb) + '</span></span><span class="ci-price">' + priceHtml(i, true) + '</span>' +
           '<button class="ci-x" aria-label="Remove ' + fmtDay(i.date) + '" onclick="toggleCart(\'' + i.name + '\')">✕</button></div>';
@@ -3141,7 +3569,8 @@
     foot.innerHTML = "";
     if (!_admin) { body.innerHTML = tabs + '<p class="pay-wait"><span class="spin"></span>Chargement…</p>'; return; }
     body.innerHTML = tabs + (codes ? adminCodesHtml() : adminVideosHtml());
-    if (codes) foot.innerHTML = '<button class="pay-btn" onclick="openAdminCode()">＋ Nouveau code</button>';
+    if (codes) foot.innerHTML = '<button class="pay-btn" onclick="openAdminCode()">＋ Nouveau code</button>' +
+      '<button class="pay-btn ghost" onclick="openAdminPacks()">🎁 Programmer les packs du mois</button>';
   }
 
   function adminVideosHtml() {
@@ -3273,6 +3702,17 @@
     return _admin.codes.map(function (c) {
       var st = codeState(c), until = new Date(c.until).toISOString().slice(0, 10), live = st.key === "on" || st.key === "soon";
       var from = c.from ? new Date(c.from).toISOString().slice(0, 10) : "";
+      // The holiday packs offer (never typed): its dates, its discount at least, how many bought a pack
+      if (c.scope === "pack") {
+        return '<div class="adm-code"><div class="adm-code-top"><span class="adm-code-name">' + esc(c.code) + "</span>" +
+          '<span class="adm-code-pct">🎁 −' + c.pct + ' % min.</span><span class="adm-tag ' + st.cls + '">' + st.label + "</span></div>" +
+          '<p class="ci-sub">' + (from ? "Du " + frDay(from) + " à 00:00 UTC au " : "Jusqu'au ") + frDay(until) + " à 23:59 UTC</p>" +
+          '<p class="ci-sub">🎁 Packs du mois : chaque mois terminé, ses lives pas encore achetés (5 au moins), en un seul prix · jamais le mois VIP</p>' +
+          '<p class="ci-sub">Acheteurs : ' + c.uses + "</p>" +
+          '<div class="adm-code-act">' + (live || st.key === "off" ? '<button class="ci-resend" onclick="adminCodeActive(\'' + c.code + '\', ' + !c.active + ', this)">' +
+            (c.active ? "Désactiver" : "Réactiver") + "</button>" : "") +
+          (live ? "" : '<button class="ci-resend danger" onclick="adminCodeDelete(\'' + c.code + '\', this)">Supprimer</button>') + "</div></div>";
+      }
       return '<div class="adm-code"><div class="adm-code-top"><span class="adm-code-name">' + esc(c.code) + "</span>" +
         '<span class="adm-code-pct">−' + c.pct + ' %</span><span class="adm-tag ' + st.cls + '">' + st.label + "</span></div>" +
         '<p class="ci-sub">' + (from ? "Du " + frDay(from) + " à 00:00 UTC au " : "Jusqu'au ") + frDay(until) + " à 23:59 UTC</p>" +
@@ -3429,6 +3869,55 @@
       _adminView = "codes";
       backToAdmin();
       toast("Code " + d.code.code + " créé ✓");
+    }).catch(function (e) {
+      b.disabled = false;
+      adminMsg("acMsg", e.status === 401 ? "Session expirée : ferme et rouvre l'app." : ADMIN_ERRORS[e.message] || "Échec, réessaie.");
+    });
+  }
+
+  // The holiday packs (owner's choice, 17/11; dates 18/12 → 03/01 chosen on 04/12): an offer of kind « pack », never
+  // typed. Its name only marks the orders (a HOLIDAY… name for the recap); pct is the discount every pack gets at least,
+  // then its price is rounded down (worker: packPrice).
+  function openAdminPacks() {
+    var body = openSheet("adminCode", "Packs du mois", backToAdmin);
+    var today = new Date().toISOString().slice(0, 10), y = +today.slice(0, 4);
+    var from = today <= y + "-12-18" ? y + "-12-18" : today, until = (y + 1) + "-01-03";
+    body.innerHTML =
+      '<p class="note">Pendant l\'offre, chaque mois terminé a son paquet cadeau en tête de la boutique : tous ses lives que l\'acheteur ' +
+        "n'a pas encore (5 au moins), en un seul prix. Le mois en cours n'en a jamais ; le 1er du mois suivant, il a le sien.</p>" +
+      '<label class="adm-label" for="apCode">Nom de l\'offre</label>' +
+      '<input class="adm-input up" id="apCode" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" value="HOLIDAY25" />' +
+      '<p class="adm-help">Jamais affiché aux acheteurs : il marque les commandes (alerte de vente, récap).</p>' +
+      '<label class="adm-label" for="apPct">Remise minimale</label>' +
+      '<label class="adm-field"><input id="apPct" inputmode="numeric" autocomplete="off" value="25" /><span>%</span></label>' +
+      '<p class="adm-help">Chaque pack prend au moins cette remise, puis son prix est arrondi vers le bas : X4,99 ou X9,99 $ en crypto, ' +
+        "multiple de 50 ★. Le paquet affiche la vraie remise. Entre 11 et 40 %.</p>" +
+      '<label class="adm-label" for="acFrom">À partir du</label>' +
+      '<input class="adm-input" id="acFrom" type="date" min="' + today + '" value="' + from + '" oninput="acUntil()" />' +
+      '<p class="adm-help" id="acFromNote"></p>' +
+      '<label class="adm-label" for="acUntil">Jusqu\'au</label>' +
+      '<input class="adm-input" id="acUntil" type="date" min="' + today + '" value="' + until + '" oninput="acUntil()" />' +
+      '<p class="adm-help" id="acUntilNote"></p>';
+    sheetFoot().innerHTML = '<p class="promo-msg bad" id="acMsg" hidden></p><button class="pay-btn" id="acGo" onclick="adminCreatePacks()">Programmer les packs</button>';
+    acUntil();
+  }
+
+  function adminCreatePacks() {
+    function val(id) { return document.getElementById(id).value.trim(); }
+    var code = val("apCode").toUpperCase(), pct = Number(val("apPct")), until = val("acUntil"), from = val("acFrom");
+    var today = new Date().toISOString().slice(0, 10);
+    var err = !/^[A-Z0-9_-]{3,24}$/.test(code) ? "bad_code"
+      : !(Number.isInteger(pct) && pct >= 11 && pct <= 40) ? "bad_pct"
+      : !/^\d{4}-\d{2}-\d{2}$/.test(until) || until < today ? "bad_date"
+      : from && (!/^\d{4}-\d{2}-\d{2}$/.test(from) || from < today || from > until) ? "bad_start" : "";
+    if (err) { adminMsg("acMsg", ADMIN_ERRORS[err]); return; }
+    var b = document.getElementById("acGo");
+    b.disabled = true;
+    payApi("/api/shop/admin/code", { kind: "pack", code: code, pct: pct, from: from > today ? from : null, until: until }).then(function (d) {
+      _admin.codes.unshift(d.code);
+      _adminView = "codes";
+      backToAdmin();
+      toast("Packs du mois programmés ✓");
     }).catch(function (e) {
       b.disabled = false;
       adminMsg("acMsg", e.status === 401 ? "Session expirée : ferme et rouvre l'app." : ADMIN_ERRORS[e.message] || "Échec, réessaie.");
