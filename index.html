@@ -2253,8 +2253,6 @@
         openLive("alahnaly_" + m[1]);
       } else if (/^shop_mine/.test(sp)) {   // shop_mine (the bot's /purchases), shop_mine_done (the end of a delivery)…
         openMine();
-      } else if (/^shop_packs/.test(sp)) {   // the packs posts (shop_packs, shop_packs_ny): straight to the newest gift box;
-        showPacks();                          // outside the offer, or no pack left for this buyer, the shop as usual
       }
     });
   }
@@ -2634,13 +2632,6 @@
   function goPacks() {
     if (!packsLive()) return;
     if (!_packsSeen) { _packsSeen = true; track("packs"); }
-    showPacks();
-  }
-
-  // The newest closed month, its gift box in view: the banner's button, and the links of the packs posts (those
-  // aren't counted as a tap on « See the packs »: the dashboard counts them by their link).
-  function showPacks() {
-    if (!packsLive()) return;
     _shop.month = _shop.packs.months[0].month;
     renderShop();
     var box = document.querySelector("#grid .pack"), bar = document.querySelector(".topbar");
